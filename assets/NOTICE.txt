@@ -1,0 +1,16 @@
+Elsewhere · Map and type credits
+
+Blue Marble: Next Generation, July 2004, with topography and bathymetry.
+NASA Earth Observatory, Reto Stöckli. The global texture and European
+detail are derivatives of the 5400 and 21600 pixel layers respectively.
+https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/base-topography-bathymetry/
+No endorsement by NASA is implied.
+
+Basemap: Natural Earth via world-atlas 2.0.2 (50m and 110m), simplified for
+on-device rendering. https://www.naturalearthdata.com/
+See world-atlas-license.txt, d3-array-license.txt, d3-geo-license.txt
+and topojson-client-license.txt. Positions and routes are illustrative.
+
+Gully © The Gully Project Authors, SIL Open Font License 1.1.
+See gully-license.txt. System serif fonts are supplied by the viewer's device.
+Third-party works remain subject to their own terms.

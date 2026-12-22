@@ -1,0 +1,20 @@
+# Allow only template sources and the public walkthrough.
+/*
+!/.gitignore
+!/.gitattributes
+!/*.md
+!/LICENSE
+!/package.json
+!/package-lock.json
+!/site/
+!/tools/
+!/assets/
+!/showcase/
+*.key
+*.sqlite*
+.env*
+.DS_Store
+Thumbs.db
+*.pem
+*.log
+**/node_modules/

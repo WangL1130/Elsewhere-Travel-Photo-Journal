@@ -1,0 +1,19 @@
+{
+  "name": "elsewhere-travel-journal",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Make a travel photography journal from an album and itineraries with your own AI assistant.",
+  "license": "MIT",
+  "engines": {"node": ">=24"},
+  "scripts": {
+    "init": "node tools/scan.cjs --init",
+    "scan": "node tools/scan.cjs",
+    "demo": "node tools/build.cjs --demo && node tools/serve.cjs",
+    "build": "node tools/build.cjs",
+    "start": "node tools/serve.cjs",
+    "verify": "node tools/verify.cjs",
+    "pages": "node tools/pages.cjs",
+    "test": "node tools/test.cjs && node tools/verify-journal.cjs"
+  },
+  "dependencies": {"sharp": "0.34.5"}
+}

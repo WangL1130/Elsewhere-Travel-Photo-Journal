@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f5ee">
+  <meta name="description" content="Browse travel photos by country or subject, explore the globe or open the magazine.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{{BRAND}} — A Travel Photo Journal">
+  <meta property="og:description" content="Travel in photographs, on the globe and in the pages of a magazine.">
+  <!-- social-preview -->
+  <title>{{BRAND}} — A Travel Photo Journal</title>
+  <script>
+    if (!location.hash || location.hash === "#home") document.documentElement.setAttribute("data-opening", "");
+  </script>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="experience.css">
+  <link rel="stylesheet" href="routes.css">
+  <link rel="stylesheet" href="city.css">
+  <link rel="stylesheet" href="issue.css">
+  <link rel="stylesheet" href="wall.css">
+  <noscript><style>body:not([data-view]) > :is(.masthead,.site-footer){visibility:visible}</style></noscript>
+  <link rel="stylesheet" href="journal.css">
+  <script src="journal-data.js" defer></script>
+  <script src="content.js" defer></script>
+  <script src="catalog.js" defer></script>
+  <script src="planet.js" defer></script>
+  <script src="motion.js" defer></script>
+  <script src="gallery.js" defer></script>
+  <script src="globe.js" defer></script>
+  <script src="issue.js" defer></script>
+  <script src="reader.js" defer></script>
+  <script src="journal.js" defer></script>
+  <script src="app.js" defer></script>
+  <!-- display-face -->
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="masthead">
+    <div class="header-inner">
+      <a class="brand" href="#home" aria-label="{{BRAND}} home">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <span>{{BRAND}}<small>PHOTO JOURNAL</small></span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="#home" data-nav="home">Gallery</a>
+        <a href="#map" data-nav="map">Map</a>
+        <a href="#magazine" data-nav="magazine">Magazine</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" tabindex="-1"></main>
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <a class="brand" href="#home"><span class="brand-mark" aria-hidden="true">✦</span><span>{{BRAND}}<small>PHOTO JOURNAL</small></span></a>
+      <a href="#map">Browse the map</a>
+      <button type="button" class="text-button" id="photo-credits">Photo credits</button>
+    </div>
+  </footer>
+  <dialog class="viewer" id="viewer" aria-label="Photo viewer">
+    <button class="viewer-close" type="button" aria-label="Close photo viewer">×</button>
+    <button class="viewer-prev" type="button" aria-label="Previous photo">‹</button>
+    <button type="button" class="viewer-zoom" aria-pressed="false" aria-label="Zoom in">+</button>
+    <button type="button" class="note-turn" aria-expanded="false" aria-controls="note-back" hidden>
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 8V4h12v14h-3M3 10h11v10H3zM7 15h9q5 0 5-5m-11 2-3 3 3 3"/></svg>
+      <span>Flip photo</span>
+    </button>
+    <figure>
+      <div class="photo-stage">
+        <div class="photo-turn">
+          <div class="zoom-field"><img draggable="false" alt=""></div>
+          <section id="note-back" aria-label="Photo journal" inert>
+            <div class="note-paper">
+              <header>
+                <div><div class="note-brand">{{BRAND}}</div><div class="note-series">Photo journal &nbsp; / &nbsp; <span></span></div></div>
+                <div class="note-postmark" aria-hidden="true"><svg viewBox="0 0 118 58" fill="none" stroke="currentColor">
+                  <circle cx="88" cy="29" r="26"/><circle cx="88" cy="29" r="22"/>
+                  <path d="M88 12Q89 28 103 29Q89 30 88 46Q87 30 73 29Q87 28 88 12Z" fill="currentColor"/>
+                  <path d="M2 23Q15 15 31 22T61 22L70 19M2 30Q15 22 31 29T61 29L70 26M2 37Q15 29 31 36T61 36L70 33"/>
+                </svg></div>
+              </header>
+              <div class="note-location"></div>
+              <div class="note-read" dir="auto" tabindex="0"></div>
+              <textarea id="note-input" aria-label="Your note" placeholder="What do you remember about this moment?" maxlength="4000" dir="auto" hidden></textarea>
+              <div class="note-status" role="status"></div>
+              <footer class="note-byline">
+                <span>© {{AUTHOR}}</span><span class="note-scope"></span>
+                <button type="button" class="note-edit">Edit note</button>
+              </footer>
+              <footer class="note-tools" hidden>
+                <div class="note-choice">
+                  <label><input type="radio" name="note-access" value="private" checked>Private</label>
+                  <label><input type="radio" name="note-access" value="public">Public</label>
+                </div>
+                <div class="note-buttons">
+                  <button type="button" class="note-remove">Delete</button>
+                  <button type="button" class="note-cancel">Cancel</button>
+                  <button type="button" class="note-save">Save</button>
+                </div>
+              </footer>
+            </div>
+          </section>
+        </div>
+      </div>
+      <figcaption></figcaption>
+    </figure>
+    <button class="viewer-next" type="button" aria-label="Next photo">›</button>
+  </dialog>
+  <dialog id="author" aria-labelledby="author-title">
+    <button type="button" class="author-close" aria-label="Close author panel">×</button>
+    <div class="note-brand">{{BRAND}}</div>
+    <h2 id="author-title">Author sign in</h2>
+    <p id="author-info"></p>
+    <form id="author-form" method="post" hidden>
+      <label class="key-picker">Choose Author.key<input type="file" accept=".key" aria-label="Choose Author.key"></label>
+      <label>Or enter your author key<input type="password" name="authorKey" autocomplete="current-password" spellcheck="false" maxlength="128" required></label>
+      <button type="submit">Sign in</button>
+    </form>
+    <button class="author-logout" type="button" hidden>Sign out</button>
+    <p id="author-status" role="status"></p>
+  </dialog>
+  <dialog class="credits-dialog" id="credits" aria-label="Photo credits">
+    <form method="dialog"><button type="submit" class="icon-button" aria-label="Close credits">×</button></form>
+    <h2>Photo credits</h2><ul id="credit-list"></ul>
+  </dialog>
+</body>
+</html>
