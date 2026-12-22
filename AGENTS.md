@@ -19,18 +19,22 @@ Always reply in the user's preferred language (e.g., Chinese if the user writes 
 
 ---
 
-## 2. Four-Step Interactive Workflow
+## 2. Zero-Command End-to-End Workflow
 
-### Step 1 — Initialize & Scan Local Materials
-1. Ensure dependencies are installed (`npm install`, requires **Node.js 24+**).
-2. Run `node tools/scan.cjs --init` so `private/photos/`, `private/trips/`, `private/plates/`, `private/maps/`, and `private/review/` exist.
-3. If `private/photos/` is empty, ask the user to drop:
-   - Their travel photos into `private/photos/` (`JPG`, `PNG`, `WebP`, `AVIF`, `TIFF`, `HEIC`/`HEIF`; subfolders are fine)
-   - Their itinerary screenshots/PDFs/notes into `private/trips/` (optional if they prefer a city-only atlas without route lines)
-4. Run `node tools/scan.cjs`:
+The user's intended experience is simple: they share this GitHub repository URL together with **two folders**—their **travel photo album** and their **itinerary records**—and you handle all technical setup end to end.
+
+### Step 0 — Bootstrap Automatically (When Given a Repo URL + Two Folders)
+1. Check that **Node.js 24+** and **Git** are available (`node -v`, `git --version`).
+2. If you are not already inside a local clone of this repository, clone it yourself (e.g., `git clone <repo-url> elsewhere-journal` and work inside it). Do not ask the user to run terminal commands manually.
+3. Install dependencies (`npm install`, or `npm.cmd install` on Windows PowerShell if `.ps1` scripts are blocked) and run `node tools/scan.cjs --init` so `private/{photos,trips,plates,maps,review}` exist.
+4. Copy the user's supplied travel photo folder into `private/photos/` (preserving subfolders) and their itinerary screenshots/PDFs/notes into `private/trips/`. Leave `private/trips/` empty if the user only wants city pins without route lines.
+
+### Step 1 — Scan Local Materials
+1. Ensure `private/photos/` has the user's photographs (`JPG`, `PNG`, `WebP`, `AVIF`, `TIFF`, `HEIC`/`HEIF`). If the user has not shared their two folders yet, ask for them before scanning.
+2. Run `node tools/scan.cjs`:
    - Reads `private/photos/` without GPS extraction, detects exact SHA-256 duplicates (`duplicateOf`), and generates fast `480px` contact thumbnails at `private/review/<scanId>.webp`.
    - Lists all itinerary files in `private/inventory.json`.
-5. Read `private/inventory.json`, inspect the `private/review/*.webp` thumbnails (skip exact `duplicateOf` copies unless the user wants both), and inspect every file in `private/trips/`.
+3. Read `private/inventory.json`, inspect the `private/review/*.webp` thumbnails (skip exact `duplicateOf` copies unless the user wants both), and inspect every file in `private/trips/`.
 
 ### Step 2 — Confirm Information & Personalization (1–2 Concise Rounds)
 Present what you discovered clearly and confirm with the user before finalizing:
