@@ -88,9 +88,11 @@
 
 ## English
 
-No manual build commands are required. This repository includes [`AGENTS.md`](./AGENTS.md), [`CLAUDE.md`](./CLAUDE.md), and [`GEMINI.md`](./GEMINI.md), enabling local AI assistants such as Codex, Claude Code, Gemini CLI, Antigravity, WorkBuddy, and Cursor to handle cloning, dependency installation, scanning, compilation, and local preview automatically (requires Node.js 24+ and Git).
+Share this repository link with your travel photo folder and itinerary folder to generate a personal travel photography site: a masonry and horizontal gallery, a 3D travel globe with routes, a page-turning visual magazine (up to 30 selected frames), and flip-over photo essays on the back of each image.
 
-1. Prepare two local folders: your travel photographs (JPG, PNG, WebP, AVIF, TIFF, HEIC) and your itinerary records (screenshots, PDFs, or text notes from Trip.com, Umetrip, Ctrip, Trainline, Eurail, or airlines). Omit the itinerary folder if you only want city pins without route lines.
+No manual build commands are required. This repository includes [`AGENTS.md`](./AGENTS.md), [`CLAUDE.md`](./CLAUDE.md), and [`GEMINI.md`](./GEMINI.md), so local AI assistants such as Codex, Claude Code, Gemini CLI, Antigravity, and WorkBuddy can handle cloning, dependency installation, scanning, compilation, and local preview automatically (requires Node.js 24+ and Git).
+
+1. Prepare two local folders: your travel photographs (JPG, PNG, WebP, AVIF, TIFF, HEIC) and your itinerary records (screenshots, PDFs, or text notes from Umetrip, Ctrip, Trip, 12306, or airlines). Omit the itinerary folder if you only want city pins without route lines.
 2. Provide this GitHub repository URL together with both folders (or their local paths) to your local AI assistant using the prompt below:
 
 ```text
@@ -98,7 +100,7 @@ Please read AGENTS.md in this GitHub repository, clone it locally, and install i
 Here are my travel photo folder and itinerary folder. Import them into private/, scan them, confirm my site title, byline, matched cities and routes, Featured picks, and Magazine chapters with me, then build, verify, start the local preview, and help me publish it.
 ```
 
-3. Review the local preview and request any adjustments: flip-over notes, watermarked JPEG downloads, original Magazine title-page text, or minimal zine plates generated from your photographs via [`gc-minimal-zine-poster`](https://github.com/LiamGvchi/gc-minimal-zine-poster) using [`showcase/zine-samples/`](./showcase/zine-samples/) as style references (saved to `private/plates/`). The repository bundles open-source `Bodoni Moda`, `Gully`, and `IBM Plex Mono` fonts; if you want a custom display typeface (such as a personal-use copy of `Against` from [177Studio](https://177studio.com/product/against-font/)), drop it at `private/display.ttf` or `private/display.woff2`. Once finalized, ask your assistant to publish the verified, EXIF-stripped static site to your own GitHub Pages (`gh-pages` branch), Cloudflare Pages, Netlify, or Vercel. Raw photographs and itinerary records remain strictly local.
+3. Review the local preview and request any adjustments: flip-over photo essays, watermarked JPEG wallpaper downloads, original Magazine title-page text tailored to your photographs, or minimal zine plates generated from your own photographs via [`gc-minimal-zine-poster`](https://github.com/LiamGvchi/gc-minimal-zine-poster) using [`showcase/zine-samples/`](./showcase/zine-samples/) as style references (saved to `private/plates/`). The repository bundles open-source `Bodoni Moda`, `Gully`, and `IBM Plex Mono` fonts; for a custom display typeface (such as a personal-use copy of `Against` from [177Studio](https://177studio.com/product/against-font/)), place the file at `private/display.ttf` or `private/display.woff2`. Once finalized, ask your assistant to publish the verified static site to your own GitHub Pages (`gh-pages` branch), Cloudflare Pages, Netlify, or Vercel. Raw photographs and itinerary records remain strictly local.
 
 ## Credits and license
 
