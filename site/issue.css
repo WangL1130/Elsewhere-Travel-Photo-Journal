@@ -1,7 +1,7 @@
 /* Keep the display face for headings and a text serif for the byline and place names. */
 body[data-view=magazine]{
   --sans:"Gully",sans-serif;
-  --serif:"Against",Didot,"Baskerville",Georgia,serif;
+  --serif:"Against","Bodoni Moda",Didot,"Baskerville",Georgia,serif;
   --text-serif:Georgia,"Iowan Old Style","Noto Serif","Times New Roman",serif;
   --display:var(--serif);
   --latin:var(--serif);

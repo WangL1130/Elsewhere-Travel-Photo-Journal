@@ -67,9 +67,11 @@ async function sampleImage(width,height,color){
     fs.writeFileSync(path.join(priv,"photos","notes.txt"),"ignored non-image");
     fs.writeFileSync(path.join(priv,"trips","umetrip-flight.txt"),"PEK -> KIX 2026-05-11");
 
-    // Custom plate for photo 2 and custom satellite map for kyoto.
-    fs.writeFileSync(path.join(priv,"plates","2.jpg"),await sampleImage(1400,1980,"#efe0c9"));
+    // Custom 3:5 zine plate for photo 2 (like gc-minimal-zine-poster output) and custom satellite map for kyoto.
+    fs.writeFileSync(path.join(priv,"plates","2.jpg"),await sampleImage(900,1500,"#efe0c9"));
     fs.writeFileSync(path.join(priv,"maps","kyoto.jpg"),await sampleImage(1200,1200,"#264038"));
+    // Optional custom display font injection test.
+    fs.copyFileSync(path.join(__dirname,"..","assets","bodoni-moda.ttf"),path.join(priv,"display.ttf"));
 
     const inv=await scan(priv);
     assert.equal(inv.photos.length,3);
@@ -132,9 +134,14 @@ async function sampleImage(width,height,color){
     assert.equal(publishedMeta?.latitude,undefined,"GPS latitude must never appear in published assets");
     assert.equal(publishedMeta?.longitude,undefined,"GPS longitude must never appear in published assets");
 
-    // Verify social meta injection and clean static export for GitHub Pages.
+    // Verify social meta injection, display font injection, 3:5 -> A4 seamless plate output, and clean static export for GitHub Pages.
     const builtHtml=fs.readFileSync(path.join(outPub,"index.html"),"utf8");
     assert(builtHtml.includes('property="og:image" content="https://arete30.github.io/elsewhere/assets/proofs/work-01-960.webp"'));
+    assert(builtHtml.includes('font-family:"Against";src:url("assets/display.ttf")'));
+    assert(fs.existsSync(path.join(outPub,"assets","display.ttf")));
+    const plate2Meta=await sharp(path.join(outPub,"assets","veil","plate-2.jpg")).metadata();
+    assert.equal(plate2Meta.width,1400);
+    assert.equal(plate2Meta.height,1980);
 
     const exported=path.join(tmp,"gh-export");
     prepareStatic({publicDir:outPub,outDir:exported,cname:"photos.example.com"});

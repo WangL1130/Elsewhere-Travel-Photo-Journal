@@ -26,9 +26,13 @@
 
 ### 翻页杂志 Magazine
 
-支持编排 1 至 3 个章节、至多 30 幅选片，包含封面、扉页短序、单页目录、城市检索及封底。未提供独立拼贴画页时，构建脚本会自动将原图装裱于 `#f5e6cc` 暖色纸底之上；若需使用自定义竖版 A4 拼贴，将文件放入 `private/plates/` 即可自动替换。
+支持编排 1 至 3 个章节、至多 30 幅选片，包含封面、扉页短序、单页目录、城市检索及封底。杂志标题、副题与扉页短序由 AI 助手依据用户的实际照片与行程意象单独拟定，不使用固定模板文案。
 
 ![Magazine](./showcase/book.jpg)
+
+杂志内页与封面画页推荐使用开源 Skill [`gc-minimal-zine-poster`](https://github.com/LiamGvchi/gc-minimal-zine-poster)（`gc-minimal-zine-poster-v0-3`），参考仓库内置的 [`showcase/zine-samples/`](./showcase/zine-samples/) 视觉样例由用户原片生成，放入 `private/plates/` 后即可由构建脚本自动适配至 A4 满幅纸页（原生支持 3:5 竖版海报与 A4 比例）。未提供自定义画页时，构建脚本会自动将原图装裱于 `#f5e6cc` 暖色纸底之上。
+
+![Magazine Zine Plates Reference](./showcase/zine-plates-reference.jpg)
 
 ### 多端适配
 
@@ -56,7 +60,9 @@
 
 ### 3. 交互确认与发布上线
 
-助手会先在本地生成轻量级审片缩略图，与你逐项核对站点标题、署名、城市归属、无日期照片的编排位置（不臆测拍摄日期）及杂志章节，随后启动本地预览服务供审阅与调整。如需补充照片背面公开随感、启用带署名下载、更换展示字体或自定义 A4 拼贴画页，均可在对话中直接说明。
+助手会先在本地生成轻量级审片缩略图，与你逐项核对站点标题、署名、城市归属、无日期照片的编排位置（不臆测拍摄日期）、杂志章节与定制化的扉页文案，并按需调用 [`gc-minimal-zine-poster`](https://github.com/LiamGvchi/gc-minimal-zine-poster) 参考 [`showcase/zine-samples/`](./showcase/zine-samples/) 生成杂志内页拼贴画页，随后启动本地预览服务供审阅与调整。如需补充照片背面公开随感或启用带署名下载，均可在对话中直接说明。
+
+仓库默认内置三款 SIL OFL 1.1 开源字体：`Bodoni Moda`（衬线标题）、`Gully`（正文字体）与 `IBM Plex Mono`。作者个人示例站所用的展示字体 `Against` 属于 177Studio 的个人非商用授权字体，无法随 MIT 开源仓库分发；个人站用户如需同款字形，可自行前往 [177Studio](https://177studio.com/product/against-font/) 下载后保存为 `private/display.ttf`（或 `.woff2`），重新编译即会自动生效。
 
 确认定稿后，可由助手协助完成公开部署：
 
@@ -92,8 +98,8 @@ Please read AGENTS.md in this GitHub repository, clone it locally, and install i
 Here are my travel photo folder and itinerary folder. Import them into private/, scan them, confirm my site title, byline, matched cities and routes, Featured picks, and Magazine chapters with me, then build, verify, start the local preview, and help me publish it.
 ```
 
-3. Review the local preview and request any adjustments (flip-over notes, watermarked JPEG downloads, custom A4 plates, or a display font). Once finalized, ask your assistant to publish the verified, EXIF-stripped static site to your own GitHub Pages (`gh-pages` branch), Cloudflare Pages, Netlify, or Vercel. Raw photographs and itinerary records remain strictly local.
+3. Review the local preview and request any adjustments: flip-over notes, watermarked JPEG downloads, original Magazine title-page text, or minimal zine plates generated from your photographs via [`gc-minimal-zine-poster`](https://github.com/LiamGvchi/gc-minimal-zine-poster) using [`showcase/zine-samples/`](./showcase/zine-samples/) as style references (saved to `private/plates/`). The repository bundles open-source `Bodoni Moda`, `Gully`, and `IBM Plex Mono` fonts; if you want a custom display typeface (such as a personal-use copy of `Against` from [177Studio](https://177studio.com/product/against-font/)), drop it at `private/display.ttf` or `private/display.woff2`. Once finalized, ask your assistant to publish the verified, EXIF-stripped static site to your own GitHub Pages (`gh-pages` branch), Cloudflare Pages, Netlify, or Vercel. Raw photographs and itinerary records remain strictly local.
 
 ## Credits and license
 
-The template code is released under the [MIT License](./LICENSE) (`Copyright (c) 2026 Lehan Wang`). The sample photographs and [`showcase/Elsewhere.mp4`](./showcase/Elsewhere.mp4) are drawn from the author's own edition ([*Elsewhere*](https://elsewhere-journal-wangl.pages.dev/), Photography © Toby Wang) for demonstration; replace them with your own photographs before publishing. Map textures, vector basemaps, and fonts remain subject to their upstream licenses in [`assets/NOTICE.txt`](./assets/NOTICE.txt).
+The template code is released under the [MIT License](./LICENSE) (`Copyright (c) 2026 Lehan Wang`). The sample photographs, [`showcase/Elsewhere.mp4`](./showcase/Elsewhere.mp4), and the zine plate style references in [`showcase/zine-samples/`](./showcase/zine-samples/) are drawn from the author's own edition ([*Elsewhere*](https://elsewhere-journal-wangl.pages.dev/), Photography © Toby Wang) for demonstration and style reference only; replace them with your own photographs and generated plates before publishing. Minimal zine plate generation uses the open-source skill [`gc-minimal-zine-poster`](https://github.com/LiamGvchi/gc-minimal-zine-poster). Map textures, vector basemaps, and fonts remain subject to their upstream licenses in [`assets/NOTICE.txt`](./assets/NOTICE.txt).

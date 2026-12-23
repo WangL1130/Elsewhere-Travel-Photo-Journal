@@ -74,6 +74,33 @@ async function composeAutoPlate(photoBuf,title,city){
     .toBuffer();
 }
 
+async function fitCustomPlate(sourceBytes){
+  const rotated=await sharp(sourceBytes,{limitInputPixels:160000000}).rotate().toBuffer({resolveWithObject:true});
+  const {width,height}=rotated.info;
+  const ratio=width/height;
+  // Native 3:5 zine posters (e.g. gc-minimal-zine-poster) and standard portrait ratios [0.55..0.82]
+  // center-crop seamlessly into full-bleed A4 (0.707) without flat side bars.
+  if(ratio>=0.55&&ratio<=0.82){
+    return sharp(rotated.data)
+      .resize(1400,1980,{fit:"cover",position:"centre"})
+      .jpeg({quality:88,mozjpeg:true})
+      .toBuffer();
+  }
+  // For square, landscape, or extreme ratios, preserve full artwork on a paper tone sampled from the corner.
+  let bg="#f5e6cc";
+  try{
+    const sample=await sharp(rotated.data)
+      .extract({left:0,top:0,width:Math.min(16,width),height:Math.min(16,height)})
+      .stats();
+    const [r,g,b]=sample.channels.slice(0,3).map(c=>Math.round(c.mean));
+    if(Number.isFinite(r)&&Number.isFinite(g)&&Number.isFinite(b))bg={r,g,b,alpha:1};
+  }catch{}
+  return sharp(rotated.data)
+    .resize(1400,1980,{fit:"contain",background:bg})
+    .jpeg({quality:88,mozjpeg:true})
+    .toBuffer();
+}
+
 async function composeWatermarkedJpeg(webpBuf,width,height,copyrightText){
   const size=Math.max(16,Math.round(Math.min(width,height)*0.022));
   const y=height-Math.max(Math.round(height*0.036),Math.round(size*1.8));
@@ -124,7 +151,7 @@ function demoConfig(){
     ],
     photos:[
       {id:1,place:"lisbon",date:"2026-04-02",tag:"A",label:"Miradouro de Santa Luzia",title:"Tagus morning",featured:true,stamp:true,
-        publicNote:"Morning light over Alfama before the first tram climbed the hill. Replace this demo by placing your own album in private/photos/ and running npm run scan."},
+        publicNote:"Morning light over Alfama before the first tram climbed the hill."},
       {id:2,place:"lisbon",date:"2026-04-02",tag:"D",label:"Alfama Tramline",title:"Yellow car at the bend"},
       {id:3,place:"seville",date:"2026-04-04",tag:"A",label:"Plaza de España",title:"Arcades in shade",featured:true,stamp:true},
       {id:4,place:"nice",date:"2026-04-07",tag:"L",label:"Promenade des Anglais",title:"A seat for the sea",featured:true,stamp:true},
@@ -136,11 +163,11 @@ function demoConfig(){
       {id:10,place:"kyoto",date:"2026-10-20",tag:"D",label:"Higashiyama Lane",title:"Lanterns at dusk"}
     ],
     issue:{
-      title:"To See Behind The Veil",
+      title:"Between Two Seas",
       period:"Apr — Oct 2026",
-      volume:"Demo Issue",
-      deck:"Ten sample plates · Replace with your own album",
-      preface:"Place your photographs in private/photos/ and itineraries in private/trips/, then ask your AI assistant to shape your edition.",
+      volume:"Vol. 01",
+      deck:"Ten photographs from Lisbon to Kyoto",
+      preface:"In Lisbon, the first tram climbs through Alfama.\nIn Nice, a chair waits above the tide.\nIn Kyoto, lanterns gather along the Kamo.",
       cover:4,
       back:9,
       chapters:[
@@ -349,11 +376,7 @@ async function build(options={}){
     const info=photoBuffers.get(no);
     let plateBuf;
     if(customPlate){
-      plateBuf=await sharp(fs.readFileSync(customPlate),{limitInputPixels:160000000})
-        .rotate()
-        .resize(1400,1980,{fit:"contain",background:"#f5e6cc"})
-        .jpeg({quality:88,mozjpeg:true})
-        .toBuffer();
+      plateBuf=await fitCustomPlate(fs.readFileSync(customPlate));
     }else{
       plateBuf=await composeAutoPlate(info.webpBuf,edition.issue.labels[no],info.city);
     }

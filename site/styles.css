@@ -1,6 +1,9 @@
+@font-face{font-family:"Bodoni Moda";src:url("assets/bodoni-moda.ttf") format("truetype");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Bodoni Moda";src:url("assets/bodoni-moda-italic.ttf") format("truetype");font-weight:400;font-style:italic;font-display:swap}
 @font-face{font-family:"Gully";src:url("assets/gully.ttf") format("truetype");font-weight:300 700;font-stretch:50% 100%;font-style:normal;font-display:swap}
+@font-face{font-family:"IBM Plex Mono";src:url("assets/ibmplexmono.ttf") format("truetype");font-weight:400;font-style:normal;font-display:swap}
 
-:root{color-scheme:light;--paper:#f8f5ee;--sheet:#fffcf6;--ink:#26231e;--muted:#665c51;--accent:#934b39;--accent-dark:#733828;--rule:#ded5c9;--serif:"Didot",Georgia,"Times New Roman",serif;--latin:var(--serif);--display:"Against",var(--serif);--sans:"Gully","Helvetica Neue",Arial,sans-serif;--mono:var(--sans)}
+:root{color-scheme:light;--paper:#f8f5ee;--sheet:#fffcf6;--ink:#26231e;--muted:#665c51;--accent:#934b39;--accent-dark:#733828;--rule:#ded5c9;--serif:"Bodoni Moda","Didot",Georgia,"Times New Roman",serif;--latin:var(--serif);--display:"Against",var(--serif);--sans:"Gully","Helvetica Neue",Arial,sans-serif;--mono:"IBM Plex Mono",var(--sans)}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.7 var(--sans)}

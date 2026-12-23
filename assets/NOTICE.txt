@@ -11,6 +11,16 @@ on-device rendering. https://www.naturalearthdata.com/
 See world-atlas-license.txt, d3-array-license.txt, d3-geo-license.txt
 and topojson-client-license.txt. Positions and routes are illustrative.
 
+Bodoni Moda © 2020 The Bodoni Moda Project Authors, SIL Open Font License 1.1.
+See bodonimoda-license.txt.
+
 Gully © The Gully Project Authors, SIL Open Font License 1.1.
-See gully-license.txt. System serif fonts are supplied by the viewer's device.
+See gully-license.txt.
+
+IBM Plex Mono © 2017 IBM Corp., SIL Open Font License 1.1.
+See ibmplexmono-license.txt.
+
+Optional custom display typefaces (such as a locally licensed personal-use copy
+of Against from 177Studio) may be placed in private/display.ttf or
+private/display.woff2 and are not redistributed with this repository.
 Third-party works remain subject to their own terms.

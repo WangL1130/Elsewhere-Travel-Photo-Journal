@@ -81,7 +81,7 @@ function model(m){
   const route=[...new Set([pages[0],pages.at(-1)].map(n=>cities.get(ids.get(n).place).name))].join(" — ");
   const issue={title:text(z.title||brand,36),period:text(z.period,32,false),volume:text(z.volume||"Vol. 01",20),
     deck:text(z.deck||pages.length+(pages.length===1?" photograph":" photographs"),68),
-    preface:text(z.preface,150,false),route,chapters,labels,cover,back};
+    preface:text(z.preface,180,false),route,chapters,labels,cover,back};
   return {brand,author,email,url,tagline:text(m.tagline||"A travel photo journal",55),downloads:m.downloads===true,
     places,journeys,featured,stamps,notes,neighbours,issue,rows:[],revisions:{}};
 }
