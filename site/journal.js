@@ -47,9 +47,9 @@ function installJournal(viewer,resetZoom){
     editing=on;
     input.hidden=el(".note-tools").hidden=!on;
     read.hidden=el(".note-byline").hidden=on;
-    el(".note-remove").hidden=!note;
+    el(".note-remove").hidden=!note||!!note.staticNote;
     el(".note-edit").hidden=!owner;
-    el(".note-scope").textContent=owner&&note?(note.visibility==="private"?"Private":"Public"):"";
+    el(".note-scope").textContent=owner&&note?(note.staticNote?"Static":note.visibility==="private"?"Private":"Public"):"";
     read.textContent=note?.body||"";
     read.scrollTop=0;
     input.value=on?note?.body||"":"";
@@ -71,10 +71,11 @@ function installJournal(viewer,resetZoom){
     if(!photo?.no)return;
     const id=serial;
     try{
+      const fallback=editionData.notes[photo.no]?{body:editionData.notes[photo.no],staticNote:true}:null;
       const result=window.JOURNAL_API?await api("notes/"+photo.no+(open?"":"?preview=1")):
-        {author:false,note:editionData.notes[photo.no]?{body:editionData.notes[photo.no]}:null};
+        {author:false,note:fallback};
       if(id!==serial)return;
-      current=photo;note=result.note;setOwner(result.author);
+      current=photo;note=result.note||fallback;setOwner(result.author);
       el(".note-series span").textContent="No. "+String(photo.no).padStart(3,"0");
       el(".note-location").textContent=[photo.city,frameDate(photo)].filter(Boolean).join("   ·   ");
       label();

@@ -288,7 +288,7 @@ async function build(options={}){
     }
 
     const exif=isDemo?{Model:"Elsewhere Demo",ExposureTime:1/250,FNumber:5.6,ISO:100}:
-      await exifr.parse(sourceBytes,{pick:["Model","FNumber","ISO","ExposureTime"],gps:false}).catch(()=>null);
+      await exifr.parse(sourceBytes,{gps:false}).catch(()=>null);
     const gear=normalizeGear(f.gear,exif);
 
     const destFull=path.join(assetsOut,fullName);

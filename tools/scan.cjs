@@ -16,7 +16,9 @@ function list(dir,prefix=""){
 }
 function day(date){
   if(!(date instanceof Date)||!Number.isFinite(date.getTime()))return "";
-  return [date.getFullYear(),date.getMonth()+1,date.getDate()].map(x=>String(x).padStart(2,"0")).join("-");
+  const y=date.getFullYear();
+  if(y<1990||y>new Date().getFullYear()+1)return "";
+  return [y,date.getMonth()+1,date.getDate()].map(x=>String(x).padStart(2,"0")).join("-");
 }
 const hash=b=>crypto.createHash("sha256").update(b).digest("hex");
 async function scan(dir=folder){
@@ -28,12 +30,13 @@ async function scan(dir=folder){
       const bytes=fs.readFileSync(path.join(base,file)),key=hash(bytes);
       const im=sharp(bytes,{limitInputPixels:160000000});
       const m=await im.metadata();
-      const x=await exifr.parse(bytes,{pick:["DateTimeOriginal","Model","FNumber","ISO","ExposureTime"],gps:false}).catch(()=>null);
+      const x=await exifr.parse(bytes,{gps:false}).catch(()=>null);
       const id=files.length+1;
       await im.rotate().resize({width:480,height:480,fit:"inside",withoutEnlargement:true})
         .webp({quality:79}).toFile(path.join(dir,"review",id+".webp"));
-      files.push({id,file,hash:key,date:day(x?.DateTimeOriginal),size:[m.width,m.height],
-        gear:[x?.Model||"",x?.ExposureTime,x?.FNumber,x?.ISO],duplicateOf:seen.get(key)});
+      const swapped=m.orientation>=5&&m.orientation<=8;
+      files.push({id,file,hash:key,date:day(x?.DateTimeOriginal),size:swapped?[m.height,m.width]:[m.width,m.height],
+        gear:[x?.Model||"",x?.ExposureTime??null,x?.FNumber??null,x?.ISO??null],duplicateOf:seen.get(key)});
       if(!seen.has(key))seen.set(key,id);
     }catch{skipped.push(file)}
   }

@@ -54,8 +54,8 @@ async function sampleImage(width,height,color){
     const imgWithExif=await sharp({create:{width:1600,height:1066,channels:3,background:"#5a82a6"}})
       .withExif({
         IFD0:{Make:"TestCam",Model:"X100VI"},
-        ExifIFD:{DateTimeOriginal:"2026:05:12 08:30:00"},
-        GPSInfo:{GPSLatitudeRef:"N",GPSLatitude:"35/1 0/1 0/1",GPSLongitudeRef:"E",GPSLongitude:"135/1 46/1 0/1"}
+        IFD2:{DateTimeOriginal:"2026:05:12 08:30:00"},
+        IFD3:{GPSLatitudeRef:"N",GPSLatitude:"35/1 0/1 0/1",GPSLongitudeRef:"E",GPSLongitude:"135/1 46/1 0/1"}
       })
       .jpeg({quality:90})
       .toBuffer();
@@ -74,6 +74,9 @@ async function sampleImage(width,height,color){
     const inv=await scan(priv);
     assert.equal(inv.photos.length,3);
     assert.equal(inv.photos.filter(p=>p.duplicateOf).length,1);
+    const scannedWithExif=inv.photos.find(p=>p.file==="japan/01-river.jpg");
+    assert.equal(scannedWithExif.date,"2026-05-12");
+    assert.equal(scannedWithExif.gear[0],"X100VI");
     assert.deepEqual(inv.trips,["umetrip-flight.txt"]);
     assert.deepEqual(inv.skipped,["notes.txt"]);
     assert(fs.existsSync(path.join(priv,"review","1.webp")));
@@ -122,7 +125,9 @@ async function sampleImage(width,height,color){
     assert.equal(stats.photos,2);
     assert.equal(stats.plates,2);
 
-    // Ensure GPS/EXIF metadata was stripped from the published WebP.
+    // Ensure EXIF camera model was captured in journal-data.js while GPS metadata was stripped from the published WebP.
+    const builtData=fs.readFileSync(path.join(outPub,"journal-data.js"),"utf8");
+    assert(builtData.includes("X100VI"),"Camera model should be extracted from EXIF into journal-data.js");
     const publishedMeta=await exifr.parse(fs.readFileSync(path.join(outPub,"assets","work-01.webp"))).catch(()=>null);
     assert.equal(publishedMeta?.latitude,undefined,"GPS latitude must never appear in published assets");
     assert.equal(publishedMeta?.longitude,undefined,"GPS longitude must never appear in published assets");
@@ -146,7 +151,7 @@ async function sampleImage(width,height,color){
     const treeList=execFileSync("git",["ls-tree","-r","--name-only","gh-pages"],{cwd:tmp,encoding:"utf8"});
     assert(treeList.includes("index.html")&&treeList.includes(".nojekyll"));
     assert(!treeList.includes("private/")&&!treeList.includes("journal.json")&&!treeList.includes("_worker.js"));
-    assert.equal(parseGithubPagesUrl("https://github.com/arete30/elsewhere.git"),"https://arete30.github.io/elsewhere/");
+    assert.equal(parseGithubPagesUrl("https://github.com/WangL1130/Elsewhere-Travel-Photo-Journal.git"),"https://WangL1130.github.io/Elsewhere-Travel-Photo-Journal/");
 
     // 3. Verify demo mode inside an isolated temp output so any user public/ build is untouched.
     const demoPub=path.join(tmp,"demo-public");
