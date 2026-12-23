@@ -46,7 +46,7 @@
 
 ### 1. 准备两类本地素材
 
-- 照片文件夹：存放相机原片或旅行相册（支持子目录及 JPG、PNG、WebP、AVIF、TIFF、HEIC 格式）。原片仅保留在本地，编译阶段自动保留原片的拍摄参数、 GPS 坐标与相机序列号参数信息。
+- 照片文件夹：存放相机原片或旅行相册（支持子目录及 JPG、PNG、WebP、AVIF、TIFF、HEIC 格式）。原片仅保留在本地，编译阶段自动提取拍摄参数用于展示，并移除公开图片中的 GPS 坐标与相机序列号等隐私信息。
 - 行程文件夹：存放航旅纵横、携程、Trip、12306 或航空公司确认单的截图、PDF 及文本记录。助手仅提取交通方式、起止城市、机场或车站代码与出行日期，不会将真实姓名、证件号码、票号、PNR 编码或票价写入公开配置。若仅需展示城市点位而不绘制路线，该目录可省略。
 
 ### 2. 将仓库链接与素材交由 AI 助手处理
@@ -92,7 +92,7 @@ Share this repository link with your travel photo folder and itinerary folder to
 
 No manual build commands are required. This repository includes [`AGENTS.md`](./AGENTS.md), [`CLAUDE.md`](./CLAUDE.md), and [`GEMINI.md`](./GEMINI.md), so local AI assistants such as Codex, Claude Code, Gemini CLI, Antigravity, and WorkBuddy can handle cloning, dependency installation, scanning, compilation, and local preview automatically (requires Node.js 24+ and Git).
 
-1. Prepare two local folders: your travel photographs (JPG, PNG, WebP, AVIF, TIFF, HEIC) and your itinerary records (screenshots, PDFs, or text notes from Umetrip, Ctrip, Trip, 12306, or airlines). Omit the itinerary folder if you only want city pins without route lines.
+1. Prepare two local folders: your travel photographs (JPG, PNG, WebP, AVIF, TIFF, HEIC) and your itinerary records (screenshots, PDFs, or text notes from Umetrip, Ctrip, Trip, 12306, or airlines). During compilation, shooting parameters are extracted for display while GPS coordinates and camera serial numbers are stripped from published images. Omit the itinerary folder if you only want city pins without route lines.
 2. Provide this GitHub repository URL together with both folders (or their local paths) to your local AI assistant using the prompt below:
 
 ```text
