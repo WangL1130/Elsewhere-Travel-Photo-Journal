@@ -8,13 +8,13 @@
 
 ## 作品展示与宣传视频
 
-[在线示例](https://elsewhere-journal-wangl.pages.dev/)为作者使用本模板构建的个人成品，共收录 13 个国家的 200 幅摄影作品、48 段航旅路线以及 34 页视觉纸刊 *To See Behind The Veil*。点击下方三联画封面，或打开 [`showcase/Elsewhere.mp4`](./showcase/Elsewhere.mp4) 即可观看完整宣传视频。
+[在线示例](https://elsewhere-journal-wangl.pages.dev/)为作者使用本模板构建的个人成品，共收录 13 个国家的 200 幅摄影作品、48 段航旅路线以及 34 页视觉杂志。点击下方三联画封面，或打开 [`showcase/Elsewhere.mp4`](./showcase/Elsewhere.mp4) 即可观看完整宣传视频。
 
 [![观看 Elsewhere 宣传视频](./showcase/triptych.jpg)](./showcase/Elsewhere.mp4)
 
 ### 画廊 Gallery
 
-瀑布流照片墙保留每幅作品的原始比例，并支持切换至横向胶片视图。支持按国家与主题（Featured、Architecture、Landscapes、Documentary）筛选；大图模式展示拍摄参数，可选择开启带署名 JPEG 下载，点击右上角可翻转至照片背面阅读随感。
+瀑布流照片墙保留每幅作品的原始比例，并支持切换至横向浏览视图。支持按国家与主题（Featured、Architecture、Landscapes、Documentary）筛选；大图模式展示拍摄参数，可选择开启带署名 JPEG 下载照片壁纸，点击右上角可翻转至照片背面阅读图像随笔。
 
 ![Gallery](./showcase/gallery.jpg)
 
@@ -26,11 +26,11 @@
 
 ### 翻页杂志 Magazine
 
-支持编排 1 至 3 个章节、至多 30 幅选片，包含封面、扉页短序、单页目录、城市检索及封底。杂志标题、副题与扉页短序由 AI 助手依据用户的实际照片与行程意象单独拟定，不使用固定模板文案。
+支持编排至多 30 张选片，包含封面、扉页短序、单页目录、城市检索及封底。杂志标题、副题与扉页短序由 AI 助手依据用户的实际照片与行程意象单独拟定，不使用固定模板文案。
 
 ![Magazine](./showcase/book.jpg)
 
-杂志内页与封面画页推荐使用开源 Skill [`gc-minimal-zine-poster`](https://github.com/LiamGvchi/gc-minimal-zine-poster)（`gc-minimal-zine-poster-v0-3`），参考仓库内置的 [`showcase/zine-samples/`](./showcase/zine-samples/) 视觉样例由用户原片生成，放入 `private/plates/` 后即可由构建脚本自动适配至 A4 满幅纸页（原生支持 3:5 竖版海报与 A4 比例）。未提供自定义画页时，构建脚本会自动将原图装裱于 `#f5e6cc` 暖色纸底之上。
+杂志内页与封面画页推荐使用开源 Skill [`gc-minimal-zine-poster`](https://github.com/LiamGvchi/gc-minimal-zine-poster)（`gc-minimal-zine-poster-v0-3`），参考仓库内置的 [`showcase/zine-samples/`](./showcase/zine-samples/) 视觉样例由用户原片生成，放入 `private/plates/` 后即可由构建脚本自动适配至 A4 满幅纸页。未提供自定义画页时，构建脚本会自动将原图装裱于 `#f5e6cc` 暖色纸底之上。
 
 ![Magazine Zine Plates Reference](./showcase/zine-plates-reference.jpg)
 
@@ -42,12 +42,12 @@
 
 ## 使用说明
 
-使用者无需手动执行构建命令。仓库内置 [`AGENTS.md`](./AGENTS.md)、[`CLAUDE.md`](./CLAUDE.md) 与 [`GEMINI.md`](./GEMINI.md)，主流本地 AI 助手（Codex、Claude Code、Gemini CLI、Antigravity、WorkBuddy、Cursor、Windsurf 等）读取仓库链接后，将自动完成克隆、依赖安装、素材扫描、站点编译与本地预览（本机需预装 Node.js 24+ 及 Git）。
+使用者无需手动执行构建命令。仓库内置 [`AGENTS.md`](./AGENTS.md)、[`CLAUDE.md`](./CLAUDE.md) 与 [`GEMINI.md`](./GEMINI.md)，主流本地 AI 助手（Codex、Claude Code、Gemini CLI、Antigravity、WorkBuddy等）读取仓库链接后，将自动完成克隆、依赖安装、素材扫描、站点编译与本地预览（本机需预装 Node.js 24+ 及 Git）。
 
 ### 1. 准备两类本地素材
 
-- 照片文件夹：存放相机原片或旅行相册（支持子目录及 JPG、PNG、WebP、AVIF、TIFF、HEIC 格式）。原片仅保留在本地，编译阶段自动保留拍摄参数并剥离 GPS 坐标与相机序列号。
-- 行程文件夹：存放航旅纵横、携程、Trip.com、12306 或航空公司确认单的截图、PDF 及文本记录。助手仅提取交通方式、起止城市、机场或车站代码与出行日期，不会将真实姓名、证件号码、票号、PNR 编码或票价写入公开配置。若仅需展示城市点位而不绘制路线，该目录可省略。
+- 照片文件夹：存放相机原片或旅行相册（支持子目录及 JPG、PNG、WebP、AVIF、TIFF、HEIC 格式）。原片仅保留在本地，编译阶段自动保留拍摄参数、 GPS 坐标与相机序列号。
+- 行程文件夹：存放航旅纵横、携程、Trip、12306 或航空公司确认单的截图、PDF 及文本记录。助手仅提取交通方式、起止城市、机场或车站代码与出行日期，不会将真实姓名、证件号码、票号、PNR 编码或票价写入公开配置。若仅需展示城市点位而不绘制路线，该目录可省略。
 
 ### 2. 将仓库链接与素材交由 AI 助手处理
 
